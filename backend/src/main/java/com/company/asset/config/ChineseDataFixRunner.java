@@ -159,9 +159,13 @@ public class ChineseDataFixRunner implements CommandLineRunner {
 
     private void fixBizDocs() {
         update("UPDATE biz_asset_transfer SET reason=? WHERE id=?", "岗位调整调拨", 1L);
-        update("UPDATE biz_asset_transfer_item SET remark=? WHERE transfer_id=?", "笔记本随人调拨", 1L);
+        update("UPDATE biz_asset_transfer SET reason=? WHERE id=?", "闲置设备入库仓储", 2L);
+        update("UPDATE biz_asset_transfer_item SET remark=? WHERE transfer_id=? AND asset_id=?", "笔记本随人调拨", 1L, 1L);
+        update("UPDATE biz_asset_transfer_item SET remark=? WHERE transfer_id=? AND asset_id=?", "打印机暂存仓储室", 2L, 3L);
         update("UPDATE biz_asset_inventory SET title=?, remark=? WHERE id=?", "一号楼1层年度盘点", "年度例行盘点", 1L);
+        update("UPDATE biz_asset_inventory SET title=?, remark=? WHERE id=?", "信息技术设备专项盘点", "IT 类资产核对", 2L);
         update("UPDATE biz_asset_repair SET fault_desc=? WHERE id=?", "无法开机，疑似电源故障", 1L);
+        update("UPDATE biz_asset_repair SET fault_desc=? WHERE id=?", "主机风扇异响，需更换", 2L);
         update("UPDATE biz_asset_scrap SET reason=? WHERE id=?", "设备老化，维修成本过高", 1L);
     }
 

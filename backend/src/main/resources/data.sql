@@ -101,7 +101,7 @@ INSERT INTO biz_location (id, parent_id, location_code, location_name, location_
 INSERT INTO biz_asset (id, asset_code, asset_name, category_id, brand, model, image_url, purchase_date, purchase_price, supplier, sn_code, barcode, rfid_code, location_id, user_id, dept_id, status, depreciation_method, useful_life_months, residual_rate, accumulated_depreciation, net_value, start_use_date, remark, version, create_by, create_time, update_by, update_time, deleted) VALUES
 (1, 'AST20240001', 'ThinkPad X1 Carbon', 3, 'Lenovo', 'X1 Carbon Gen11', 'https://img.example.com/x1.jpg', '2024-01-15', 12000.00, '联想经销商', 'SN-X1-001', 'BC000001', 'RF000001', 7, 2, 2, 'in_use', 'straight_line', 36, 0.0500, 950.00, 11050.00, '2024-01-20', '研发用笔记本', 0, 'admin', CURRENT_TIMESTAMP, 'admin', CURRENT_TIMESTAMP, 0),
 (2, 'AST20240002', 'Dell OptiPlex 7090', 2, 'Dell', '7090', 'https://img.example.com/dell.jpg', '2024-02-01', 5800.00, '戴尔中国', 'SN-DL-002', 'BC000002', 'RF000002', 5, 3, 3, 'in_use', 'straight_line', 36, 0.0500, 458.33, 5341.67, '2024-02-05', NULL, 0, 'admin', CURRENT_TIMESTAMP, 'admin', CURRENT_TIMESTAMP, 0),
-(3, 'AST20240003', 'HP LaserJet Pro', 4, 'HP', 'M404dn', NULL, '2023-06-10', 3200.00, '惠普代理', 'SN-HP-003', 'BC000003', NULL, 4, NULL, 3, 'idle', 'straight_line', 60, 0.0500, 1520.00, 1680.00, '2023-06-15', '会议室打印机', 0, 'admin', CURRENT_TIMESTAMP, 'admin', CURRENT_TIMESTAMP, 0),
+(3, 'AST20240003', 'HP LaserJet Pro', 4, 'HP', 'M404dn', NULL, '2023-06-10', 3200.00, '惠普代理', 'SN-HP-003', 'BC000003', NULL, 4, NULL, 3, 'repairing', 'straight_line', 60, 0.0500, 1520.00, 1680.00, '2023-06-15', '会议室打印机', 0, 'admin', CURRENT_TIMESTAMP, 'admin', CURRENT_TIMESTAMP, 0),
 (4, 'AST20240004', '办公桌组合', 6, '欧林', 'OL-Desk-A', NULL, '2022-03-01', 2500.00, '办公家具城', 'SN-DS-004', 'BC000004', NULL, 7, 2, 2, 'in_use', 'straight_line', 120, 0.0500, 950.00, 1550.00, '2022-03-01', NULL, 0, 'admin', CURRENT_TIMESTAMP, 'admin', CURRENT_TIMESTAMP, 0),
 (5, 'AST20240005', 'MacBook Pro 14', 3, 'Apple', 'M3 Pro', 'https://img.example.com/mbp.jpg', '2024-05-20', 18999.00, '苹果授权店', 'SN-MB-005', 'BC000005', 'RF000005', 6, 1, 2, 'in_use', 'straight_line', 36, 0.0500, 0.00, 18999.00, '2024-05-25', '服务器运维', 0, 'admin', CURRENT_TIMESTAMP, 'admin', CURRENT_TIMESTAMP, 0),
 (6, 'AST20240006', '备用台式机', 2, 'Lenovo', 'M920t', NULL, '2021-08-01', 4500.00, '联想经销商', 'SN-LN-006', 'BC000006', NULL, 10, NULL, 2, 'idle', 'straight_line', 36, 0.0500, 4275.00, 225.00, '2021-08-10', '已接近残值', 0, 'admin', CURRENT_TIMESTAMP, 'admin', CURRENT_TIMESTAMP, 0);
@@ -123,16 +123,29 @@ INSERT INTO biz_asset_code_batch (batch_no, prefix, start_no, quantity, code_typ
 ('BC20240001', 'AST', 100, 20, 'barcode', 'created', 'default', 'admin', CURRENT_TIMESTAMP, 'admin', CURRENT_TIMESTAMP, 0);
 
 INSERT INTO biz_asset_transfer (id, transfer_no, from_location_id, to_location_id, from_user_id, to_user_id, from_dept_id, to_dept_id, reason, status, create_by, create_time, update_by, update_time, deleted) VALUES
-(1, 'TF20240001', 7, 5, 2, 3, 2, 3, '岗位调整调拨', 'draft', 'admin', CURRENT_TIMESTAMP, 'admin', CURRENT_TIMESTAMP, 0);
+(1, 'TF20240001', 7, 5, 2, 3, 2, 3, '岗位调整调拨', 'pending', 'admin', CURRENT_TIMESTAMP, 'admin', CURRENT_TIMESTAMP, 0),
+(2, 'TF20240002', 5, 10, 3, NULL, 3, 2, '闲置设备入库仓储', 'draft', 'admin', CURRENT_TIMESTAMP, 'admin', CURRENT_TIMESTAMP, 0);
 
 INSERT INTO biz_asset_transfer_item (transfer_id, asset_id, remark) VALUES
-(1, 1, '笔记本随人调拨');
+(1, 1, '笔记本随人调拨'),
+(2, 3, '打印机暂存仓储室');
 
 INSERT INTO biz_asset_inventory (id, inventory_no, title, scope_type, scope_id, status, remark, create_by, create_time, update_by, update_time, deleted) VALUES
-(1, 'IV20240001', '一号楼1层年度盘点', 'location', 2, 'draft', '年度例行盘点', 'admin', CURRENT_TIMESTAMP, 'admin', CURRENT_TIMESTAMP, 0);
+(1, 'IV20240001', '一号楼1层年度盘点', 'location', 2, 'processing', '年度例行盘点', 'admin', CURRENT_TIMESTAMP, 'admin', CURRENT_TIMESTAMP, 0),
+(2, 'IV20240002', '信息技术设备专项盘点', 'category', 1, 'draft', 'IT 类资产核对', 'admin', CURRENT_TIMESTAMP, 'admin', CURRENT_TIMESTAMP, 0);
 
 INSERT INTO biz_asset_repair (id, repair_no, asset_id, fault_desc, status, reporter_id, assignee_id, cost, create_by, create_time, update_by, update_time, deleted) VALUES
-(1, 'RP20240001', 3, '无法开机，疑似电源故障', 'draft', 3, NULL, 0, 'admin', CURRENT_TIMESTAMP, 'admin', CURRENT_TIMESTAMP, 0);
+(1, 'RP20240001', 3, '无法开机，疑似电源故障', 'pending', 3, NULL, 0, 'admin', CURRENT_TIMESTAMP, 'admin', CURRENT_TIMESTAMP, 0),
+(2, 'RP20240002', 2, '主机风扇异响，需更换', 'processing', 3, 1, 180.00, 'admin', CURRENT_TIMESTAMP, 'admin', CURRENT_TIMESTAMP, 0);
 
 INSERT INTO biz_asset_scrap (id, scrap_no, asset_id, reason, residual_value, status, create_by, create_time, update_by, update_time, deleted) VALUES
-(1, 'SC20240001', 6, '设备老化，维修成本过高', 200.00, 'draft', 'admin', CURRENT_TIMESTAMP, 'admin', CURRENT_TIMESTAMP, 0);
+(1, 'SC20240001', 6, '设备老化，维修成本过高', 200.00, 'pending', 'admin', CURRENT_TIMESTAMP, 'admin', CURRENT_TIMESTAMP, 0);
+
+-- 补充折旧期间，供工作台价值趋势展示
+INSERT INTO biz_asset_depreciation (asset_id, period, method, original_value, depreciation_amount, accumulated, net_value, status, create_by, create_time, update_by, update_time, deleted) VALUES
+(1, '2024-04', 'straight_line', 12000.00, 316.67, 950.01, 11049.99, 'done', 'admin', CURRENT_TIMESTAMP, 'admin', CURRENT_TIMESTAMP, 0),
+(1, '2024-05', 'straight_line', 12000.00, 316.67, 1266.68, 10733.32, 'done', 'admin', CURRENT_TIMESTAMP, 'admin', CURRENT_TIMESTAMP, 0),
+(2, '2024-04', 'straight_line', 5800.00, 152.78, 305.56, 5494.44, 'done', 'admin', CURRENT_TIMESTAMP, 'admin', CURRENT_TIMESTAMP, 0),
+(2, '2024-05', 'straight_line', 5800.00, 152.78, 458.34, 5341.66, 'done', 'admin', CURRENT_TIMESTAMP, 'admin', CURRENT_TIMESTAMP, 0),
+(3, '2024-04', 'straight_line', 3200.00, 50.67, 1570.67, 1629.33, 'done', 'admin', CURRENT_TIMESTAMP, 'admin', CURRENT_TIMESTAMP, 0),
+(5, '2024-06', 'straight_line', 18999.00, 527.75, 527.75, 18471.25, 'done', 'admin', CURRENT_TIMESTAMP, 'admin', CURRENT_TIMESTAMP, 0);
