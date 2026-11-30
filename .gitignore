@@ -15,6 +15,7 @@ backend/*.out.log
 backend/*.err.log
 backend/menu-check.json
 backend/info-raw.json
+backend/dash-check.json
 
 # Frontend
 frontend/node_modules/
