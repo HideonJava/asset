@@ -11,6 +11,10 @@ Thumbs.db
 backend/target/
 backend/.tools/
 backend/*.log
+backend/*.out.log
+backend/*.err.log
+backend/menu-check.json
+backend/info-raw.json
 
 # Frontend
 frontend/node_modules/

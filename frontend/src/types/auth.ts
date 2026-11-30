@@ -12,10 +12,12 @@ export interface MenuItem {
   id: number
   parentId: number | null
   name: string
+  menuName?: string
   path: string
   component?: string
   icon?: string
   permission?: string
+  perms?: string
   sort?: number
   children?: MenuItem[]
 }

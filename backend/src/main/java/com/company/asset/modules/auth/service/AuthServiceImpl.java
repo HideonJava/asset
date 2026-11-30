@@ -3,8 +3,10 @@ package com.company.asset.modules.auth.service;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.company.asset.common.JwtUtils;
 import com.company.asset.modules.auth.dto.LoginRequest;
+import com.company.asset.modules.system.entity.SysDept;
 import com.company.asset.modules.system.entity.SysMenu;
 import com.company.asset.modules.system.entity.SysUserRole;
+import com.company.asset.modules.system.mapper.SysDeptMapper;
 import com.company.asset.modules.system.mapper.SysMenuMapper;
 import com.company.asset.modules.system.mapper.SysUserRoleMapper;
 import com.company.asset.modules.system.service.impl.SysMenuServiceImpl;
@@ -29,6 +31,7 @@ public class AuthServiceImpl implements AuthService {
     private final JwtUtils jwtUtils;
     private final SysUserRoleMapper userRoleMapper;
     private final SysMenuMapper menuMapper;
+    private final SysDeptMapper deptMapper;
 
     @Override
     public Map<String, Object> login(LoginRequest request) {
@@ -39,6 +42,7 @@ public class AuthServiceImpl implements AuthService {
         Map<String, Object> data = new HashMap<>();
         data.put("token", token);
         data.put("tokenType", "Bearer");
+        data.put("expiresIn", 86400);
         return data;
     }
 
@@ -51,16 +55,26 @@ public class AuthServiceImpl implements AuthService {
         List<SysMenu> menus = roleIds.isEmpty()
                 ? java.util.Collections.emptyList()
                 : menuMapper.selectMenusByRoleIds(roleIds);
-        Map<String, Object> userInfo = new HashMap<>();
-        userInfo.put("id", loginUser.getUserId());
-        userInfo.put("username", loginUser.getUsername());
-        userInfo.put("realName", loginUser.getUser().getRealName());
-        userInfo.put("deptId", loginUser.getUser().getDeptId());
-        userInfo.put("roles", loginUser.getRoles());
-        userInfo.put("permissions", loginUser.getPermissions());
+
+        String deptName = null;
+        if (loginUser.getUser().getDeptId() != null) {
+            SysDept dept = deptMapper.selectById(loginUser.getUser().getDeptId());
+            if (dept != null) {
+                deptName = dept.getDeptName();
+            }
+        }
+
         Map<String, Object> data = new HashMap<>();
-        data.put("user", userInfo);
-        data.put("menus", SysMenuServiceImpl.buildTree(menus, 0L));
+        data.put("id", loginUser.getUserId());
+        data.put("username", loginUser.getUsername());
+        data.put("realName", loginUser.getUser().getRealName());
+        data.put("phone", loginUser.getUser().getPhone());
+        data.put("email", loginUser.getUser().getEmail());
+        data.put("deptId", loginUser.getUser().getDeptId());
+        data.put("deptName", deptName);
+        data.put("roles", loginUser.getRoles());
+        data.put("permissions", loginUser.getPermissions());
+        data.put("menus", SysMenuServiceImpl.buildNavTree(menus, 0L, ""));
         return data;
     }
 

@@ -15,29 +15,29 @@
           router
         >
           <template v-for="item in userStore.menus" :key="item.id">
-            <el-sub-menu v-if="item.children?.length" :index="item.path">
+            <el-sub-menu v-if="item.children?.length" :index="resolvePath(item.path)">
               <template #title>
                 <el-icon v-if="item.icon">
                   <component :is="item.icon" />
                 </el-icon>
-                <span>{{ item.name }}</span>
+                <span>{{ item.name || item.menuName }}</span>
               </template>
               <el-menu-item
                 v-for="child in item.children"
                 :key="child.id"
-                :index="child.path"
+                :index="resolvePath(child.path)"
               >
                 <el-icon v-if="child.icon">
                   <component :is="child.icon" />
                 </el-icon>
-                <span>{{ child.name }}</span>
+                <span>{{ child.name || child.menuName }}</span>
               </el-menu-item>
             </el-sub-menu>
-            <el-menu-item v-else :index="item.path">
+            <el-menu-item v-else :index="resolvePath(item.path)">
               <el-icon v-if="item.icon">
                 <component :is="item.icon" />
               </el-icon>
-              <span>{{ item.name }}</span>
+              <span>{{ item.name || item.menuName }}</span>
             </el-menu-item>
           </template>
         </el-menu>
@@ -96,6 +96,11 @@ const appStore = useAppStore()
 const userStore = useUserStore()
 
 const activeMenu = computed(() => route.path)
+
+function resolvePath(path?: string): string {
+  if (!path) return '/'
+  return path.startsWith('/') ? path : `/${path}`
+}
 
 async function handleCommand(cmd: string): Promise<void> {
   if (cmd === 'logout') {

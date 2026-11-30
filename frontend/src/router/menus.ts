@@ -16,7 +16,7 @@ export const staticMenus: MenuItem[] = [
     name: '资产档案',
     path: '/asset/profile',
     icon: 'Box',
-    permission: 'asset:profile:view',
+    permission: 'asset:list',
   },
   {
     id: 3,
@@ -24,7 +24,7 @@ export const staticMenus: MenuItem[] = [
     name: '编码绑定',
     path: '/asset/code',
     icon: 'Ticket',
-    permission: 'asset:code:view',
+    permission: 'asset:code',
   },
   {
     id: 4,
@@ -32,7 +32,7 @@ export const staticMenus: MenuItem[] = [
     name: '位置管理',
     path: '/asset/location',
     icon: 'Location',
-    permission: 'asset:location:view',
+    permission: 'asset:location',
   },
   {
     id: 5,
@@ -40,7 +40,7 @@ export const staticMenus: MenuItem[] = [
     name: '调拨管理',
     path: '/asset/transfer',
     icon: 'Sort',
-    permission: 'asset:transfer:view',
+    permission: 'asset:transfer',
   },
   {
     id: 6,
@@ -48,7 +48,7 @@ export const staticMenus: MenuItem[] = [
     name: '状态维护',
     path: '/asset/status',
     icon: 'SetUp',
-    permission: 'asset:status:view',
+    permission: 'asset:status',
   },
   {
     id: 7,
@@ -56,7 +56,7 @@ export const staticMenus: MenuItem[] = [
     name: '折旧管理',
     path: '/asset/depreciation',
     icon: 'Coin',
-    permission: 'asset:depreciation:view',
+    permission: 'asset:depreciation',
   },
   {
     id: 8,
@@ -64,7 +64,7 @@ export const staticMenus: MenuItem[] = [
     name: '盘点管理',
     path: '/asset/inventory',
     icon: 'List',
-    permission: 'asset:inventory:view',
+    permission: 'asset:inventory',
   },
   {
     id: 9,
@@ -72,7 +72,7 @@ export const staticMenus: MenuItem[] = [
     name: '报修管理',
     path: '/asset/repair',
     icon: 'Tools',
-    permission: 'asset:repair:view',
+    permission: 'asset:repair',
   },
   {
     id: 10,
@@ -80,7 +80,7 @@ export const staticMenus: MenuItem[] = [
     name: '报废管理',
     path: '/asset/scrap',
     icon: 'Delete',
-    permission: 'asset:scrap:view',
+    permission: 'asset:scrap',
   },
   {
     id: 11,
@@ -88,7 +88,7 @@ export const staticMenus: MenuItem[] = [
     name: '资产台账',
     path: '/asset/ledger',
     icon: 'DataAnalysis',
-    permission: 'asset:ledger:view',
+    permission: 'asset:ledger',
   },
   {
     id: 12,
@@ -96,7 +96,7 @@ export const staticMenus: MenuItem[] = [
     name: '系统管理',
     path: '/system',
     icon: 'Setting',
-    permission: 'system:view',
+    permission: '',
     children: [
       {
         id: 121,
@@ -104,7 +104,39 @@ export const staticMenus: MenuItem[] = [
         name: '用户管理',
         path: '/system/users',
         icon: 'User',
-        permission: 'system:user:view',
+        permission: 'system:user',
+      },
+      {
+        id: 122,
+        parentId: 12,
+        name: '角色管理',
+        path: '/system/roles',
+        icon: 'UserFilled',
+        permission: 'system:role',
+      },
+      {
+        id: 123,
+        parentId: 12,
+        name: '菜单管理',
+        path: '/system/menus',
+        icon: 'Menu',
+        permission: 'system:menu',
+      },
+      {
+        id: 124,
+        parentId: 12,
+        name: '部门管理',
+        path: '/system/depts',
+        icon: 'OfficeBuilding',
+        permission: 'system:dept',
+      },
+      {
+        id: 125,
+        parentId: 12,
+        name: '字典管理',
+        path: '/system/dicts',
+        icon: 'Collection',
+        permission: 'system:dict',
       },
     ],
   },

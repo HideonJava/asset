@@ -12,9 +12,10 @@ export function filterMenusByPermissions(
     const children = menu.children
       ? filterMenusByPermissions(menu.children, permissions, false)
       : undefined
+    const perm = menu.permission || menu.perms
     const hasPermission =
-      !menu.permission ||
-      permissions.includes(menu.permission) ||
+      !perm ||
+      permissions.includes(perm) ||
       permissions.includes('*') ||
       (children && children.length > 0)
     if (hasPermission) {

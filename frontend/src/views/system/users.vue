@@ -93,7 +93,7 @@ import {
   batchDeleteUsers,
   deleteUser,
   fetchDepts,
-  fetchRoles,
+  fetchRolesAll,
   fetchUsers,
 } from '@/api/system'
 import UserFormDialog from '@/components/system/UserFormDialog.vue'
@@ -165,7 +165,7 @@ async function handleBatchDelete(): Promise<void> {
 }
 
 onMounted(async () => {
-  roles.value = await fetchRoles().catch(() => [])
+  roles.value = await fetchRolesAll().catch(() => [])
   depts.value = await fetchDepts().catch(() => [])
   loadData()
 })

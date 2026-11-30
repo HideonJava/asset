@@ -10,10 +10,11 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 /**
- * 确保测试账号 admin/admin123 密码可用（兼容不同 BCrypt 实现）。
+ * 确保默认管理员账号密码与当前 BCrypt 编码器一致。
  */
 @Slf4j
 @Component
+@org.springframework.core.annotation.Order(2)
 @RequiredArgsConstructor
 public class PasswordHashRunner implements CommandLineRunner {
 
